@@ -1,10 +1,28 @@
-from django.urls import path
+"""
+URL configuration for bloodbank project.
 
-from .views import UserLoginView, UserLogoutView, profile_view, register_view
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import include, path
 
 urlpatterns = [
-    path('register/', register_view, name='register'),
-    path('login/', UserLoginView.as_view(), name='login'),
-    path('logout/', UserLogoutView.as_view(), name='logout'),
-    path('profile/', profile_view, name='profile'),
+    path('', include('core.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('donors/', include('donors.urls')),
+    path('inventory/', include('inventory.urls')),
+    path('camps/', include('camps.urls')),
+    path('', include('chatbot.urls')),
+    path('admin/', admin.site.urls),
 ]
